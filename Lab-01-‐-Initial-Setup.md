@@ -75,6 +75,28 @@ read throiugh install prompts, itll take a second and it will reboot. When compl
 
 ## MGMT01 Setup
 
+Configure like normal, change adapter to the LAN.
+
+configure IP all as normal 
+Join to domain install RSAT features, Including
+Active directory tools, DNS manager, group policy management
+add ad01 to the Server manager managed servers
+
+Domain User Config
+
+Create different domain users through the active directory and computers:
+victoria.bychkov (standard) and victoria.bychkov-adm
+
+-adm to admins
+
+DNS config
+
+Create a reverse lookup zone for 10.0.5.0 , and create A record for fw + ad + mgmt
+
+Domain Join Workstation
+
+Simply change WKS dns to "point" towards AD, and join the dokmain to the wks.
+
 
 
 
