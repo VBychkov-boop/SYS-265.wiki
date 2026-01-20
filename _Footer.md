@@ -11,4 +11,6 @@ Network management Notes:
  https://github.com/VBychkov-boop/SYS-265/wiki/Network-Management-%E2%80%90-Notes
 
 Lab: 
+note to self: use dnf instead of yum so it works properly and won't get document drift
+
 ### Week 3
