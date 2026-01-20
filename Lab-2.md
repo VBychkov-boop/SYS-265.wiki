@@ -1,0 +1,1 @@
+**use dnf instead of yum while on linux nmon**
