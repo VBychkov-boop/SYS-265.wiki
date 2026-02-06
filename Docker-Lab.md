@@ -77,6 +77,18 @@ Follow 1-3
 <img width="583" height="155" alt="image" src="https://github.com/user-attachments/assets/d5307285-4ea6-4c54-81b1-9d0e96ad0630" />
 Add docker into -aG 
 
+## Add to PTR Record
+Go to Server Manager on MMGMT server, go to DNS and hover MGMT and continue to DNS manager. Continue to forward lookup zone, and add the following information:
 
+<img width="547" height="393" alt="image" src="https://github.com/user-attachments/assets/ff40ceb7-e6ac-4b5e-9173-7be10dbf6e9d" />
+
+
+If for some reason, this does not work (like it did in my case) you can also add the PTR record through the AD server.
+<img width="901" height="371" alt="image" src="https://github.com/user-attachments/assets/d310ebd5-f65c-4538-bdb8-c7a6a38c8f3f" />
+
+Run this command, and then use DnsServerResourceRecord to verify.
+
+Continue to your docker online, with your hostname, and port number.
+<img width="460" height="146" alt="image" src="https://github.com/user-attachments/assets/2438199e-e80f-4f8c-b893-b7199e126ca5" />
 
 
