@@ -2,12 +2,10 @@
 
 ## Modules
 ### Week 1
-**Lab prep and Initial setup**
+[Initial Setup](https://github.com/VBychkov-boop/SYS-265/wiki/Lab-01-%E2%80%90-Initial-Setup)
 
-https://github.com/VBychkov-boop/SYS-265/wiki/Lab-01-%E2%80%90-Initial-Setup
 
 ### Week 2
-**Network management Notes:**
 [Network Management Notes](https://github.com/VBychkov-boop/SYS-265/wiki/Network-Management-%E2%80%90-Notes)
 
 [Network Management Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Network-Management-Lab-Fin)
