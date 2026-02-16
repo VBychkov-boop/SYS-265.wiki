@@ -76,7 +76,7 @@ This will update the comment on the directory.
 <img width="565" height="185" alt="image" src="https://github.com/user-attachments/assets/cc33dcc0-f340-455a-a29a-7f19be22cf5f" />
 
 
-
+# Part 2: Securing SSH
 
 
 
