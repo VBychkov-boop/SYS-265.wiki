@@ -35,3 +35,48 @@ Continue to make a directory structure, within your local repository.
 ### What is a commit?
 * A commit in git is a record in the project's history that functions like a "save point" or a snapshot of your entire project at a specific point in time. 
 
+### Actual login
+`git push`
+`Username: VBychkov-boop`
+`Password: insert token`
+
+After this, it should have changed.
+
+## using GIT
+
+Download 64 bit GIT.
+<img width="893" height="419" alt="image" src="https://github.com/user-attachments/assets/55ac4f37-0652-4ac0-8df9-32554e542313" />
+
+Clone the repo on the Windows Machine (MGMT01)
+`git clone https://github.com/VBychkov-boop/SYS-265`
+
+On the Docker, run 
+`mkdir -p ~/SYS-265/SYS265/mgmt01
+echo "# mgmt01 configuration" >> ~/SYS-265/SYS265/mgmt01/README.md`
+
+Then continue with:
+`cd ~/SYS-265
+git add .
+git commit -m "added mgmt01 directory"
+git push`
+
+This will make a new directory!
+
+### Change comment
+
+Follow these commands:
+`echo Updated content >> SYS265\mgmt01\README.md
+git add .
+git commit -m "oops"
+git push`
+
+This will update the comment on the directory.
+
+## Git Pull
+<img width="565" height="185" alt="image" src="https://github.com/user-attachments/assets/cc33dcc0-f340-455a-a29a-7f19be22cf5f" />
+
+
+
+
+
+
