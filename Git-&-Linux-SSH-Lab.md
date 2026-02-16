@@ -12,3 +12,26 @@ To continue, you are going to have to clone the repository. My repo clone will l
 <img width="593" height="87" alt="image" src="https://github.com/user-attachments/assets/7afcc1ed-c28e-4265-b559-784f16254faa" />
 
 Validate the existence by using `ls`
+<img width="307" height="49" alt="image" src="https://github.com/user-attachments/assets/49954960-6c7c-493e-8726-dd235d62b677" />
+
+## Creating a directory structure
+
+Continue to make a directory structure, within your local repository.
+<img width="538" height="41" alt="image" src="https://github.com/user-attachments/assets/8dc4e666-cc35-403b-8182-65884b26f968" />
+
+## Add, commit, & push
+
+
+<img width="1013" height="203" alt="image" src="https://github.com/user-attachments/assets/af31002c-f44d-457a-8a2e-4ee694b8d315" />
+
+`get add .` adds all new, modified and deleted files in the current directory and all of its subdirectories to the index.
+
+
+<img width="963" height="141" alt="image" src="https://github.com/user-attachments/assets/8bc7329d-0710-4acf-875b-8d9cfd42a1f4" />
+
+* `git config user.email` is used to set or view the email address associated with your git commits.
+
+*`git config user.name` is used to define the human-readable or pseudonym associatyed with your commits.
+### What is a commit?
+* A commit in git is a record in the project's history that functions like a "save point" or a snapshot of your entire project at a specific point in time. 
+
