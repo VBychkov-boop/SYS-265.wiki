@@ -7,7 +7,7 @@ This project, I built a task manager application with 4 containers.
 * PostgreSQL
 * Redis
 
-For prequists, you need: 
+For perquisites, you need: 
 
 `docker --version`
 
@@ -25,9 +25,8 @@ cd taskapp
 The first file will be a yml file. It defines and connects all the containers together.
 It makes 2 isolates networks (shown in frontend_net, and backend_net), defines the services, sets up volumes for data, and configures health checks to make sure its running smoothly.
 
+version: "3.9"
 
-
-`
 networks:
   frontend_net:
     driver: bridge
@@ -133,7 +132,9 @@ services:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
       timeout: 3s
-      retries: 5`
+      retries: 5
+
+
 
 nginx is the web server, and postgres is the database.
 
