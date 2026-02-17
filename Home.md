@@ -26,3 +26,6 @@
 
 ## Week 5
 [Git & Securing SSH Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Git-&-Linux-SSH-Lab)
+
+## Week 6
+[Automation Notes](https://github.com/VBychkov-boop/SYS-265/wiki/Automation-%E2%80%90-Notes)
