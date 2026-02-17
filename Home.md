@@ -21,3 +21,5 @@
 [Introduction notes to Linux Containers & Dockers](https://github.com/VBychkov-boop/SYS-265/wiki/Linux-Containers-&-Docker)
 
 [Docker Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Docker-Lab)
+
+[Docker project](https://github.com/VBychkov-boop/SYS-265/wiki/Git-&-Linux-SSH-Lab)
