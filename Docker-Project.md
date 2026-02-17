@@ -25,114 +25,114 @@ cd taskapp
 The first file will be a yml file. It defines and connects all the containers together.
 It makes 2 isolates networks (shown in frontend_net, and backend_net), defines the services, sets up volumes for data, and configures health checks to make sure its running smoothly.
 
-version: "3.9"
+`version: "3.9"`
 
-networks:
-  frontend_net:
-    driver: bridge
-  backend_net:
-    driver: bridge
+`networks:`
+  `frontend_net:`
+    `driver: bridge`
+  `backend_net:`
+    `driver: bridge`
 
-volumes:
-  postgres_data:
-  redis_data:
+`volumes:`
+  `postgres_data:`
+  `redis_data:`
 
-services:
+`services:`
 
-  nginx:
-    build:
-      context: ./nginx
-      dockerfile: Dockerfile
-    container_name: taskapp_nginx
-    ports:
-      - "80:80"
-    depends_on:
-      - api
-    networks:
-      - frontend_net
-    volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./nginx/static:/usr/share/nginx/html:ro
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost/health"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
+  `nginx:`
+    `build:`
+      `context: ./nginx`
+      `dockerfile: Dockerfile`
+    `container_name: taskapp_nginx`
+    `ports:`
+      `- "80:80"`
+    `depends_on:`
+      `- api`
+    `networks:`
+      `- frontend_net`
+    `volumes:`
+      `- ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro`
+      `- ./nginx/static:/usr/share/nginx/html:ro`
+    `restart: unless-stopped`
+    `healthcheck:`
+      `test: ["CMD", "curl", "-f", "http://localhost/health"]`
+      `interval: 30s`
+      `timeout: 5s`
+      `retries: 3`
 
-  api:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-      target: production
-    container_name: taskapp_api
-    expose:
-      - "3000"
-    environment:
-      NODE_ENV: production
-      PORT: 3000
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_NAME: ${POSTGRES_DB:-taskdb}
-      DB_USER: ${POSTGRES_USER:-taskuser}
-      DB_PASS: ${POSTGRES_PASSWORD:-changeme}
-      REDIS_HOST: redis
-      REDIS_PORT: 6379
-      SESSION_SECRET: ${SESSION_SECRET:-supersecretkey}
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - frontend_net
-      - backend_net
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
-      interval: 20s
-      timeout: 5s
-      retries: 5
-      start_period: 15s
+  `api:`
+    `build:`
+      `context: ./backend`
+      `dockerfile: Dockerfile`
+      `target: production`
+    `container_name: taskapp_api`
+    `expose:`
+      `- "3000"`
+    `environment:`
+      `NODE_ENV: production`
+      `PORT: 3000`
+      `DB_HOST: postgres`
+      `DB_PORT: 5432`
+      `DB_NAME: ${POSTGRES_DB:-taskdb}`
+      `DB_USER: ${POSTGRES_USER:-taskuser}`
+      `DB_PASS: ${POSTGRES_PASSWORD:-changeme}`
+      `REDIS_HOST: redis`
+      `REDIS_PORT: 6379`
+      `SESSION_SECRET: ${SESSION_SECRET:-supersecretkey}`
+    `depends_on:`
+      `postgres:`
+        `condition: service_healthy`
+      `redis:`
+        `condition: service_healthy`
+    `networks:`
+      `- frontend_net`
+      `- backend_net`
+    `restart: unless-stopped`
+    `healthcheck:`
+      `test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]`
+      `interval: 20s`
+      `timeout: 5s`
+      `retries: 5`
+      `start_period: 15s`
 
-  postgres:
-    image: postgres:16-alpine
-    container_name: taskapp_postgres
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:-taskdb}
-      POSTGRES_USER: ${POSTGRES_USER:-taskuser}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./postgres-init/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-    networks:
-      - backend_net
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-taskuser} -d ${POSTGRES_DB:-taskdb}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+  `postgres:`
+    `image: postgres:16-alpine`
+    `container_name: taskapp_postgres`
+    `environment:`
+      `POSTGRES_DB: ${POSTGRES_DB:-taskdb}`
+      `POSTGRES_USER: ${POSTGRES_USER:-taskuser}`
+      `POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}`
+    `volumes:`
+      `- postgres_data:/var/lib/postgresql/data`
+      `- ./postgres-init/init.sql:/docker-entrypoint-initdb.d/init.sql:ro`
+    `networks:`
+      `- backend_net`
+    `restart: unless-stopped`
+    `healthcheck:`
+      `test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-taskuser} -d ${POSTGRES_DB:-taskdb}"]`
+      `interval: 10s`
+      `timeout: 5s`
+      `retries: 5`
 
-  redis:
-    image: redis:7-alpine
-    container_name: taskapp_redis
-    command: >
-      redis-server
-      --appendonly yes
-      --appendfsync everysec
-      --maxmemory 128mb
-      --maxmemory-policy allkeys-lru
-    volumes:
-      - redis_data:/data
-    networks:
-      - backend_net
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
+  `redis:`
+    `image: redis:7-alpine`
+    `container_name: taskapp_redis`
+    `command: >`
+      `redis-server`
+      `--appendonly yes`
+      `--appendfsync everysec`
+      `--maxmemory 128mb`
+      `--maxmemory-policy allkeys-lru`
+    `volumes:`
+      `- redis_data:/data`
+    `networks:`
+      `- backend_net`
+    `restart: unless-stopped`
+    `healthcheck:`
+      `test: ["CMD", "redis-cli", "ping"]`
+      `interval: 10s`
+      `timeout: 3s`
+      `retries: 5`
 
 
 
