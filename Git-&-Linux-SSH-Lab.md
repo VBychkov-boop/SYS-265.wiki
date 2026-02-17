@@ -78,6 +78,56 @@ This will update the comment on the directory.
 
 # Part 2: Securing SSH
 
+On web01:
+`sudo dnf install git`
+
+`sudo git clone HTTPS://USERNAME:(token)@github.com/VBychkov-Boop/SYS-265/SYS265`
+
+* Setup a new Linux directory with subdirectories
+
+### Script placeholder
+
+<img width="531" height="125" alt="image" src="https://github.com/user-attachments/assets/37f8db54-1ef6-4252-8915-bf49d1abc8f6" />
+
+Make a shell script placeholder.
+
+Add, commit and push.
+
+Always use sudo if you are getting denied errors.
 
 
-<img width="618" height="112" alt="image" src="https://github.com/user-attachments/assets/95b0b3ca-2e90-4fc2-981d-5b356a3ef3bf" />
+## RSA Keypair
+
+here, we will make an RSA keypair on web01 without a paraphrase. Copy the public key to the local repo. Dont use sudo while generating key.
+
+`cd ~/SYS-265/SYS265/linux/public-keys`
+
+`ssh-keygen -t rsa -C "sys265` - This will make the key
+
+`sudo cp ~/.ssh/id_rsa.pub`
+
+Add, commit and push the modifications. 
+
+
+### Hardening Script
+
+On docker01, pull to synchronize your repo.
+
+`cd SYS-265`
+`git pull`
+
+The following commands show a creation of a user that can login ONLY via RSA private key. This fixes all of the permissions. Do this on the docker account.
+
+`sudo useradd -m -d /home/sys265 -s /bin/bash sys265`
+
+`sudo mkdir /home/sys265/.ssh`
+
+`sudo cp SYS265/linux/public-keys/id_rsa.pub /home/sys265/.ssh/authorized_keys`
+
+`sudo chmod 700 /home/sys265/.ssh`
+
+`sudo chmod 600 /home/sys265/.ssh/authorized_keys`
+
+`sudo chown -R sys265:sys265 /home/sys265/.ssh`
+
+
