@@ -1,18 +1,18 @@
 ## This is SYS-265, System Admin. & Networking ||.
 
 ## Modules
-### Week 1
+## Week 1
 [Initial Setup](https://github.com/VBychkov-boop/SYS-265/wiki/Lab-01-%E2%80%90-Initial-Setup)
 
 
-### Week 2
+## Week 2
 [Network Management Notes](https://github.com/VBychkov-boop/SYS-265/wiki/Network-Management-%E2%80%90-Notes)
 
 [Network Management Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Network-Management-Lab-Fin)
 
 **DHCP Lab**
 
-### Week 3
+## Week 3
 
 [Network Management Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Network-Management-Lab-Fin)
 
@@ -23,3 +23,6 @@
 [Docker Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Docker-Lab)
 
 [Docker project](https://github.com/VBychkov-boop/SYS-265/wiki/Git-&-Linux-SSH-Lab)
+
+## Week 5
+[Git & Securing SSH Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Git-&-Linux-SSH-Lab)
