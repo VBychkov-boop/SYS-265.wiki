@@ -25,7 +25,7 @@ cd taskapp
 The first file will be a yml file. It defines and connects all the containers together.
 It makes 2 isolates networks (shown in frontend_net, and backend_net), defines the services, sets up volumes for data, and configures health checks to make sure its running smoothly.
 
-(i have no idea whats going on with the code here, going to see you in class to fix this)
+**(i have no idea whats going on with the code here, going to see you in class to fix this)**
 
 `networks:
   frontend_net:
