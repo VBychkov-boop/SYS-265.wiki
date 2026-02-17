@@ -27,6 +27,7 @@ It makes 2 isolates networks (shown in frontend_net, and backend_net), defines t
 
 **(i have no idea whats going on with the code here, going to see you in class to fix this)**
 
+```bash
 `networks:
   frontend_net:
     driver: bridge
@@ -133,7 +134,7 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5`
-
+```
 nginx is the web server, and postgres is the database.
 
 To test if it works, type 
