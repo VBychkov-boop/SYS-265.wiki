@@ -29,3 +29,5 @@
 
 ## Week 6
 [Automation Notes](https://github.com/VBychkov-boop/SYS-265/wiki/Automation-%E2%80%90-Notes)
+
+[Automation with Ansible](https://github.com/VBychkov-boop/SYS-265/wiki/Automation-with-Ansible-Lab)
