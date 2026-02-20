@@ -22,7 +22,7 @@
 
 [Docker Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Docker-Lab)
 
-[Docker project](https://github.com/VBychkov-boop/SYS-265/wiki/Git-&-Linux-SSH-Lab)
+[Docker project])(https://github.com/VBychkov-boop/SYS-265/wiki/Docker-Project)
 
 ## Week 5
 [Git & Securing SSH Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Git-&-Linux-SSH-Lab)
