@@ -1,4 +1,4 @@
-# # Taskapp Docker project
+# Taskapp Docker project
 
 This project, I built a task manager application with 4 containers.
 
@@ -25,7 +25,6 @@ cd taskapp
 The first file will be a yml file. It defines and connects all the containers together.
 It makes 2 isolates networks (shown in frontend_net, and backend_net), defines the services, sets up volumes for data, and configures health checks to make sure its running smoothly.
 
-**(i have no idea whats going on with the code here, going to see you in class to fix this)**
 
 ```bash
 `networks:
@@ -143,6 +142,7 @@ To test if it works, type
 
 ## ## File 2: nginx/Dockerfile
 
+```bash
 ``CD into the nginx/Dockerfile.``
 ``FROM nginx:1.25-alpine``
 
@@ -154,6 +154,7 @@ To test if it works, type
 
 ``EXPOSE 80``
 
+```
 This file is a ****Web server Image Recipe.****
 
 - Its main purpose is just basic instructions to build the container image.
