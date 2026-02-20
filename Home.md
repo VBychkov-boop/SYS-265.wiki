@@ -1,4 +1,6 @@
-## This is SYS-265, System Admin. & Networking ||.
+## Welcome to SYS-265 
+
+Welcome to Victoria's SYS265 wiki. This contains all of my labs and note from Champlain College's SYS265 class. Some material is available to reference from my notes, labs, textbooks, and Champlain's materials. However, copying is highly discouraged due to risk of plagiarism. 
 
 # Modules
 ## Week 1
