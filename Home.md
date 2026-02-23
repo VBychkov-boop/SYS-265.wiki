@@ -12,7 +12,7 @@ Welcome to Victoria's SYS265 wiki. This contains all of my labs and note from Ch
 
 [Network Management Lab](https://github.com/VBychkov-boop/SYS-265/wiki/Network-Management-Lab-Fin)
 
-**DHCP Lab**
+[DHCP lab](https://github.com/VBychkov-boop/SYS-265/wiki/DHCP)
 
 ## Week 3
 
