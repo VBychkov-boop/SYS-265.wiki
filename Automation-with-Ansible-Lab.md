@@ -87,3 +87,38 @@ On controller-victoria:
 
 * Add the following line to the files, this will allow the deployer sudo user to elevate without a password which is neccesary for ansible deployment
 
+<img width="616" height="69" alt="image" src="https://github.com/user-attachments/assets/919b97e9-1f9f-47ed-bd09-d9df585e971a" />
+
+
+## 
+
+
+On deployer user on controller, make an RSA keypair with a passphrase private key and using ssh-copy-id, add deployer@controller to deployer accounts on both ansible 1 and 2.
+
+* On C1 : `ssh-keygeb` to generate the key
+
+* Copy the key to the other two boxes with `ssh-copy-id -i ~/.ssh/id_rsa.pub username@hostname
+ - Check the username is the same deployer one
+
+*  `eval $(ssh-agent)` will start the ssh agent.
+
+* `ssh-add -t 14400` will increase the time before needing to authenticate again (4 hours here)
+
+<img width="508" height="112" alt="image" src="https://github.com/user-attachments/assets/5ed515af-e820-4516-9876-eb193010db49" />
+
+# First Ansible Run
+
+* Setup the directory hierarchy and inventory file on controller-yourname. This is under the assumption that ansible1-victoria and a will resolve through DNS. Run the first ansible ping:
+
+* From controller, as deployer user: 
+
+```bash
+mkdir -p ansible/roles
+cd ansible/
+echo ansible01-savannah >> inventory.txt
+echo ansible02-savannah >> inventory.txt
+cat inventory.txt
+ansible all -m ping -i inventory.txt
+```
+
+
