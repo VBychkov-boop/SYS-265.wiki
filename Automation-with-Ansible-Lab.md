@@ -121,4 +121,115 @@ cat inventory.txt
 ansible all -m ping -i inventory.txt
 ```
 
+### Categorizing hosts by Type in ansible.
+
+Update inventory.txt to categorize your ansible host by type. Then continue to ping test against the hosts under thew [webmin] tag
+
+
+## Wemin playbook installation
+
+Ansible Galaxy is a hub that contains scripts. Im using a simple script here with NTP.
+
+I used: 
+
+`ansible-galaxy install geerlingguy.ntp -p roles/`
+
+To freate a new playbook:
+
+vi ~/ansible/roles/ntp.yml
+
+```bash
+--- 
+- name: NTP SYS265
+  hosts: ansible01-victoria
+  become: true
+  roles:
+   - geerlingguy.ntp
+```
+
+Run the playbook:
+
+`ansible-playbook -i inventory.txt roles/ntp.yml`
+
+<img width="544" height="150" alt="image" src="https://github.com/user-attachments/assets/0ca5103d-a7bb-4a68-a43d-294835f5e8d2" />
+
+This shows that the NTP service is active and running. 
+
+* NTP syncs all the servers' locks in sync with each other with the real time. Its good for:
+
+* Log files - timestamps HAVE to be accurate across all servers to troubleshoot issues.
+
+* Security - SSL certs and authentication systems rely on accurate time
+
+* Consistency
+
+
+# Windows
+
+Open services on MGMT01. Look for the OPENssh Server in there. If its not installed, do so.
+
+```powershell
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType 'Automatic'
+```
+
+Setup Powershell as the default shell for SSH.
+
+```powershell
+Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+```
+
+Continue to SSH from controller to mgmt01
+
+`sudo nano /etc/hosts `
+
+Then Add:
+
+`10.0.5.10 mgmt01-victoria`
+
+Then ssh in.
+
+## Update inventory.txt on the CONTROLLER
+
+First:
+`nano ~/ansible/inventory.txt`
+
+Then:
+
+```bash
+ansible01-victoria
+
+[webmin]
+ansible02-victoria
+
+[windows]
+mgmt01-victoria
+
+[windows:vars]
+ansible_shell_type=powershell
+```
+
+Continue with: 
+
+`ansible windows -i inventory.txt -m win_ping -u victoria.bychkov-adm@mgmt01-victoria --ask-pass`
+
+
+Sucessful win_ping
+
+<img width="642" height="74" alt="image" src="https://github.com/user-attachments/assets/5277f9df-e142-4514-b4b7-250b19770b85" />
+
+
+## WKS Prep
+
+* Add wks01 o the inventory windows category 
+* Open on port 22/tcp on wks
+`netsh advfirewall firewall add rule name="Open Port 22" dir=in action=allow protocol=TCP localport=22`
+
+`netsh advfirewall firewall add rule name="Open Port 22" dir=out action=allow protocol=TCP localport=22`
+
+
+
+
 
