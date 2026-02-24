@@ -232,4 +232,45 @@ Sucessful win_ping
 
 
 
+### New Playbook - Choc  install
+
+Make a new playbook named windows_software.yml. The purpose of this is to use download programs like chocolatey, 7 zip and notepad++. This will create a usual YAML file.
+
+```yaml
+---
+- name: install windows applications
+  hosts: windows
+  tasks:
+    - name: Install Firefox, 7zip, and Notepad++
+      win_chocolatey:
+        name:
+          - firefox
+          - 7zip
+          - notepadplusplus
+        state: present
+```
+
+Save, then run 
+
+`cat ~/ansible/roles/windows_software.yml`
+
+
+run to check: 
+
+`ansible-playbook -i inventory.txt roles/windows_software.yml -u victoria.bychkov-adm --ask-pass`
+
+It will ask for a password, enter it. 
+
+<img width="914" height="84" alt="image" src="https://github.com/user-attachments/assets/403a0724-5f77-4e05-92e1-3fcb67b23eab" />
+
+
+## Back to Windows..
+
+Run:
+
+`C:\ProgramData\chocolatey\bin\choco.exe list`
+
+Output should look like this:
+
+<img width="610" height="205" alt="image" src="https://github.com/user-attachments/assets/c69ed6fd-72b2-4d4a-830a-9f3d0ff83a33" />
 
