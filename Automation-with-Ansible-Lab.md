@@ -75,3 +75,15 @@ Add a AAA host and PTR record.
 
 
 
+# # Ansible Install
+
+On controller-victoria:
+``sudo apt install ansible sshpass python3-paramiko ``
+
+
+### ### Passwordless Login
+
+* Create the directory and file /etc/sudoers.d/sys265 on all linux systems
+
+* Add the following line to the files, this will allow the deployer sudo user to elevate without a password which is neccesary for ansible deployment
+
