@@ -43,3 +43,44 @@ Continue to click next
 Now, it should give you a summary of all of your information regarding the CA. Click configure and close
 
 <img width="410" height="349" alt="image" src="https://github.com/user-attachments/assets/0aef2e6c-ed36-4bf8-9252-871f7f6bdaa9" />
+
+In case of any errors, just look for typos and misconfiguration. It will likely be in the bit key length.
+
+
+If you need to redo it, run 
+
+`Uninstall-AdcsCertificationAuthority -Force` 
+
+In the AD Server. 
+
+
+
+
+
+
+<img width="552" height="299" alt="image" src="https://github.com/user-attachments/assets/b932114c-e3ee-443a-bcb1-a1699373991f" />
+
+
+
+
+
+Select DER encoded binary
+
+<img width="467" height="419" alt="image" src="https://github.com/user-attachments/assets/9bedc6b5-ed79-4f9e-8f4f-ed91e4ca0730" />
+
+
+<img width="503" height="327" alt="image" src="https://github.com/user-attachments/assets/792b9906-1e12-4a63-9724-d8ca3fdf7ce6" />
+
+
+
+Installing a sub ordinate CA
+
+
+<img width="237" height="187" alt="image" src="https://github.com/user-attachments/assets/986963e8-c0b1-44f0-99ab-d5b09c09b782" />
+
+
+
+
+
+
+
