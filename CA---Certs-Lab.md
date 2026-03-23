@@ -81,6 +81,8 @@ Installing a sub ordinate CA
 
 
 
+<img width="598" height="431" alt="image" src="https://github.com/user-attachments/assets/12f1cca1-5358-4d52-aa3f-748b7e241b72" />
 
 
 
+check off ca and ca web enrollmenbt
