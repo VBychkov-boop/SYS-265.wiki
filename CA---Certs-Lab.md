@@ -71,9 +71,9 @@ Select DER encoded binary
 
 <img width="503" height="327" alt="image" src="https://github.com/user-attachments/assets/792b9906-1e12-4a63-9724-d8ca3fdf7ce6" />
 
+## 
 
-
-Installing a sub ordinate CA
+### Installing a sub ordinate CA
 
 
 <img width="237" height="187" alt="image" src="https://github.com/user-attachments/assets/986963e8-c0b1-44f0-99ab-d5b09c09b782" />
@@ -85,4 +85,28 @@ Installing a sub ordinate CA
 
 
 
-check off ca and ca web enrollmenbt
+* check off ca and ca web enrollment and continue with enterprise CA
+
+<img width="576" height="406" alt="image" src="https://github.com/user-attachments/assets/07b46c85-c147-4843-b08c-776fad0b2863" />
+
+
+
+Click off a certificate request 
+
+<img width="591" height="407" alt="image" src="https://github.com/user-attachments/assets/b05bfccc-6767-4b3a-99c2-a9b41e7fc0f8" />
+
+
+You should get a similar verification that the sub CA was created
+
+<img width="562" height="396" alt="image" src="https://github.com/user-attachments/assets/b4466aad-9025-449e-9433-ad5955c9b708" />
+
+
+
+Duplicaing templates
+
+In the Cert Templates, find user and right click -> Duplicate template
+
+<img width="433" height="412" alt="image" src="https://github.com/user-attachments/assets/7a73401b-0e82-4c08-b949-86848717df00" />
+
+
+Go into "General" On the console and change the template display name top "Champ User Lab"
