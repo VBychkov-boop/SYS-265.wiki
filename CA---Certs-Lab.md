@@ -110,3 +110,22 @@ In the Cert Templates, find user and right click -> Duplicate template
 
 
 Go into "General" On the console and change the template display name top "Champ User Lab"
+
+<img width="371" height="458" alt="image" src="https://github.com/user-attachments/assets/114cd2f1-9788-4a16-98d3-214099334293" />
+
+
+Go into the "extentions" menu
+
+<img width="333" height="412" alt="image" src="https://github.com/user-attachments/assets/03b43198-2c78-428e-abb6-528ddee8b66d" />
+
+Check off all needed
+
+
+<img width="505" height="309" alt="image" src="https://github.com/user-attachments/assets/2f649fc4-aeef-4252-9deb-a97b1d84f107" />
+
+
+
+
+
+
+
