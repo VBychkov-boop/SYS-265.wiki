@@ -120,10 +120,43 @@ Go into the "extentions" menu
 
 Check off all needed
 
+Issue New cert Template
+
+* Go back into the console
+
+* In the left panel, right click to certificate templates again
+
+* New -> Cert template to issue
+
+* Find champ lab user
+
+* Click on it to selectr and click okay
+
+<img width="575" height="385" alt="image" src="https://github.com/user-attachments/assets/d1912e2e-c3bd-42bc-b5c7-61114e3bbaa0" />
+
+To verify, you should see it in the panel with things like smart card logon, client authentication
+
+
+
 
 <img width="505" height="309" alt="image" src="https://github.com/user-attachments/assets/2f649fc4-aeef-4252-9deb-a97b1d84f107" />
 
 
+
+Go into GPMC,
+
+* Drop down from Forest:victoria.local
+* expand domains and expand victoria.local -> "Create a gpo in this domain and in link it here"
+
+Name it Champ Lab users and click okay
+
+
+
+<img width="569" height="326" alt="image" src="https://github.com/user-attachments/assets/bf96ac81-8ab5-48fe-8464-ea24c3399273" />
+
+
+
+<img width="768" height="520" alt="image" src="https://github.com/user-attachments/assets/87d419c5-7404-4336-a47e-07c96cff5485" />
 
 
 
